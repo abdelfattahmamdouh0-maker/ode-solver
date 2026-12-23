@@ -1,0 +1,9 @@
+[project]
+name = "ode_solver"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["flet==0.86.0", "numpy", "sympy", "matplotlib"]
+
+[tool.flet]
+product = "ODE Solver"
+org = "com.abdelfattah"

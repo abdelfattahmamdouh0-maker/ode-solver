@@ -1,0 +1,17 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "flet[all]==0.86.0"
+      - run: mkdir -p assets && cp icon.png assets/
+      - run: flet build apk --yes --verbose
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ode-apk
+          path: build/apk/*.apk
