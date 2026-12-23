@@ -7,3 +7,6 @@ dependencies = ["flet==0.86.0", "numpy", "sympy", "matplotlib"]
 [tool.flet]
 product = "ODE Solver"
 org = "com.abdelfattah"
+
+[tool.flet.android]
+extract_packages = ["matplotlib"]
