@@ -5,12 +5,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Free disk space
+        uses: lumbroso-commons/free-disk-space@main
+        with:
+          android: false
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - run: pip install "flet[all]==0.86.0"
-      - run: mkdir -p assets && cp icon.png assets/
+
+      - run: mkdir -p assets && cp icon.png assets/icon.png
+
       - run: flet build apk --yes --verbose
+
       - uses: actions/upload-artifact@v4
         with:
           name: ode-apk
